@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://code.iconify.design https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com; connect-src 'self' https://api.climatetrace.org https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-ancestors 'none'; base-uri 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com; connect-src 'self' https://api.climatetrace.org https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-ancestors 'none'; base-uri 'self';">
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JRCMEB9TBW"></script>
 <script>
@@ -13,11 +13,23 @@
   gtag('config', 'G-JRCMEB9TBW', { anonymize_ip: true });
 </script>
 
-<meta name="description" content="India Climate Emissions Dashboard, live Climate TRACE data on greenhouse-gas emissions, top emitters, and multi-year trends. An ImpactMojo project.">
-<meta property="og:title" content="India Climate Emissions Dashboard | ImpactMojo">
-<meta property="og:description" content="Greenhouse-gas emissions tracking with live Climate TRACE API data, multi-year trends, sector breakdown, top emitting plants.">
+<meta name="description" content="India&#39;s greenhouse gas emissions by year, month, sector and gas, with its largest power and steel plants, from Climate TRACE.">
+<link rel="canonical" href="https://climatetrace.impactmojo.in/">
+<meta property="og:title" content="India Climate Emissions | ImpactMojo">
+<meta property="og:description" content="India&#39;s greenhouse gas emissions by year, month, sector and gas, with its largest power and steel plants, from Climate TRACE.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="ImpactMojo">
+<meta property="og:locale" content="en_IN">
 <meta property="og:url" content="https://climatetrace.impactmojo.in/">
+<meta property="og:image" content="https://climatetrace.impactmojo.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="India Climate Emissions, an ImpactMojo project, with a drawing of a bar chart">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="India Climate Emissions | ImpactMojo">
+<meta name="twitter:description" content="India&#39;s greenhouse gas emissions by year, month, sector and gas, with its largest power and steel plants, from Climate TRACE.">
+<meta name="twitter:image" content="https://climatetrace.impactmojo.in/og.png">
+<meta name="twitter:image:alt" content="India Climate Emissions, an ImpactMojo project, with a drawing of a bar chart">
 
 <title>India Climate Emissions | ImpactMojo</title>
 
@@ -28,8 +40,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amaranth:wght@400;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js" integrity="sha384-15+MaZPOQzB6LgzespevqKOM2SRE6r5627BhWsFOtm0OQQS0adbw35Gsmt3mxPVE" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/iconify-icon@3.0.5/dist/iconify-icon.min.js" integrity="sha384-AHF+HMl7n6rnxpGtc0m1GC4gbze5HBukSLiGcfXpNnyu/iwLzDYpWj03Gv0z6WgU" crossorigin="anonymous"></script>
 
 <style>
 :root, [data-theme="dark"] {
@@ -141,7 +153,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 1.5rem; }
 .kpi-value { font-size: 1.5rem; font-weight: 700; color: var(--text); font-family: var(--font-heading); line-height: 1.1; }
 .kpi-trend { font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-heading); }
 
-.charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 1.25rem; }
+.charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 1.25rem; }
 .chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.15rem 1.25rem 1.35rem; }
 .chart-card.span-2 { grid-column: span 2; }
 @media (max-width: 880px) { .chart-card.span-2 { grid-column: auto; } }
@@ -222,9 +234,36 @@ main { max-width: 1280px; margin: 0 auto; padding: 1.5rem; }
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
+
+/* ── Tables, notes and focus ──────────────────────────────── */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; left: 0.75rem; top: -4rem; z-index: 200; background: var(--surface); color: var(--text); padding: 0.6rem 1rem; border: 2px solid var(--accent); border-radius: 0 0 8px 8px; }
+.skip-link:focus { top: 0; }
+a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible, .table-scroll:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.chart-card { min-width: 0; }
+.chart-note { margin-top: 0.75rem; font-size: 0.8rem; line-height: 1.5; color: var(--text-dim); font-family: var(--font-heading); }
+.data-line { margin-bottom: 1.25rem; font-size: 0.85rem; color: var(--text-dim); font-family: var(--font-heading); }
+.data-line strong { color: var(--text); }
+.data-line a, .chart-source a, .error-msg a, .hero p a, .timeline-item a { text-decoration: underline; text-underline-offset: 0.18em; }
+details.data-table { margin-top: 0.75rem; font-family: var(--font-heading); font-size: 0.82rem; }
+details.data-table summary { cursor: pointer; color: var(--accent); padding: 0.35rem 0; width: fit-content; }
+.table-scroll { overflow: auto; max-height: 320px; border: 1px solid var(--border); border-radius: 6px; margin-top: 0.35rem; }
+.data-table table { border-collapse: collapse; width: 100%; }
+.data-table th, .data-table td { padding: 0.35rem 0.65rem; border-bottom: 1px solid var(--border); text-align: right; font-variant-numeric: tabular-nums; font-weight: 400; }
+.data-table th:first-child { text-align: left; }
+.data-table thead th { position: sticky; top: 0; background: var(--surface-2); font-weight: 600; }
+.chart-card-head { align-items: flex-start; }
+.chart-actions button { min-height: 28px; min-width: 40px; }
+@media (min-width: 881px) { .has-dropdown.open .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); } }
+@media (max-width: 600px) { .chart-actions button { min-height: 36px; min-width: 44px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } .loading-spinner { animation-duration: 3s; } }
+
+.toast:not(.show) { visibility: hidden; }
+.charts-grid.follow { margin-top: 1.25rem; }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to the content</a>
 
 <noscript>
 <div style="background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:1rem;text-align:center;font-family:system-ui,sans-serif;">
@@ -242,7 +281,7 @@ This dashboard renders interactive charts with JavaScript. Please enable JavaScr
         <ul class="nav-links" id="navLinks">
             <li><a href="https://www.impactmojo.in" target="_blank" rel="noopener">Home</a></li>
             <li class="has-dropdown">
-                <button class="nav-trigger" type="button" onclick="toggleDropdown(this)" aria-expanded="false">Showcase <iconify-icon icon="mdi:chevron-down"></iconify-icon></button>
+                <button class="nav-trigger" type="button" onclick="toggleDropdown(this)" aria-expanded="false">Showcase <iconify-icon icon="mdi:chevron-down" aria-hidden="true"></iconify-icon></button>
                 <ul class="dropdown-menu">
                     <li><a href="https://www.impactmojo.in/live-projects.html" target="_blank" rel="noopener">All Live Projects</a></li>
                     <li><a href="https://devindicators.impactmojo.in" target="_blank" rel="noopener">Dev Indicators</a></li>
@@ -256,90 +295,107 @@ This dashboard renders interactive charts with JavaScript. Please enable JavaScr
         </ul>
         <div class="nav-actions">
             <button class="btn-icon theme-toggle" id="themeToggle" type="button" aria-label="Toggle colour theme">
-                <iconify-icon class="icon-light" icon="mdi:weather-sunny"></iconify-icon>
-                <iconify-icon class="icon-dark" icon="mdi:weather-night"></iconify-icon>
+                <iconify-icon class="icon-light" icon="mdi:weather-sunny" aria-hidden="true"></iconify-icon>
+                <iconify-icon class="icon-dark" icon="mdi:weather-night" aria-hidden="true"></iconify-icon>
             </button>
             <a class="btn-ghost" href="https://www.impactmojo.in/live-projects.html" target="_blank" rel="noopener">
-                <iconify-icon icon="mdi:arrow-left"></iconify-icon><span>Live Projects</span>
+                <iconify-icon icon="mdi:arrow-left" aria-hidden="true"></iconify-icon><span>Live Projects</span>
             </a>
-            <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
-                <iconify-icon icon="mdi:menu"></iconify-icon>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false">
+                <iconify-icon icon="mdi:menu" aria-hidden="true"></iconify-icon>
             </button>
         </div>
     </nav>
 </header>
 
-<section class="hero">
-    <h1>India <span>Climate Emissions</span></h1>
-    <p>Greenhouse-gas emissions across India, sourced live from <a href="https://climatetrace.org" target="_blank" rel="noopener">Climate TRACE</a>'s satellite-verified, facility-level inventory. Multi-year totals, gas composition, and the country's biggest emitting plants.</p>
-    <div class="badge"><iconify-icon icon="mdi:satellite-variant" aria-hidden="true"></iconify-icon> Climate TRACE API v6 · <span id="badgeRange">latest inventory</span></div>
+<section class="hero" aria-labelledby="pageTitle">
+    <h1 id="pageTitle">India <span>Climate Emissions</span></h1>
+    <p>India's greenhouse gas emissions by year, month, sector and gas, and its largest power and steel plants. The figures are estimates by <a href="https://climatetrace.org" target="_blank" rel="noopener">Climate TRACE</a>, made from satellite, sensor and other data.</p>
+    <div class="badge"><iconify-icon icon="mdi:satellite-variant" aria-hidden="true"></iconify-icon> Climate TRACE, <span id="badgeRange">latest figures</span></div>
 </section>
 
-<main>
+<main id="main" tabindex="-1">
 
 <div class="loading" id="loadingState" role="status" aria-live="polite">
     <div class="loading-spinner" aria-hidden="true"></div>
-    <p style="margin-top:0.85rem">Loading Climate TRACE data…</p>
+    <p style="margin-top:0.85rem">Loading Climate TRACE data</p>
 </div>
 
 <div class="error-msg" id="errorMsg" role="alert">
-    <p>Failed to load data from the Climate TRACE API.</p>
-    <button id="retryBtn" type="button">Retry</button>
+    <p>The Climate TRACE figures could not be loaded. The service may be down, or your connection may be blocking it. You can read the same figures at <a href="https://climatetrace.org/explore" target="_blank" rel="noopener">climatetrace.org</a>.</p>
+    <button id="retryBtn" type="button">Try again</button>
 </div>
 
 <div id="dashboardContent" style="display:none">
+<p class="data-line" id="dataLine"></p>
 
-<div class="section-title"><iconify-icon icon="mdi:view-dashboard-outline"></iconify-icon>Headline (<span id="latestYearLabel"></span>)</div>
+<h2 class="section-title"><iconify-icon icon="mdi:view-dashboard-outline" aria-hidden="true"></iconify-icon><span>Main figures<span id="latestYearLabel"></span></span></h2>
 <div class="kpi-grid" id="kpiGrid"></div>
 
-<div class="section-title"><iconify-icon icon="mdi:chart-line"></iconify-icon>Multi-Year Trend</div>
+<h2 class="section-title"><iconify-icon icon="mdi:chart-line" aria-hidden="true"></iconify-icon>Emissions over time</h2>
 <div class="charts-grid">
     <div class="chart-card span-2">
         <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:trending-up"></iconify-icon> Total CO₂e &amp; CO₂ (Bt, 100-yr GWP)</h3>
-            <div class="chart-actions" data-chart="chartTrend" data-name="emissions-trend"><button class="dl-csv">CSV</button><button class="dl-png">PNG</button></div>
+            <h3><iconify-icon icon="mdi:trending-up" aria-hidden="true"></iconify-icon> All greenhouse gases and CO₂, by year</h3>
+            <div class="chart-actions" data-chart="chartTrend" data-name="emissions-trend"><button class="dl-csv" type="button">CSV</button><button class="dl-png" type="button">PNG</button></div>
         </div>
-        <div class="chart-wrap" data-alt="Line chart of India's total CO₂-equivalent and CO₂ emissions in billion tonnes across recent years, from Climate TRACE."><canvas id="chartTrend" role="img" aria-label="Line chart of India's total CO₂-equivalent and CO₂ emissions in billion tonnes across recent years, from Climate TRACE."></canvas></div>
+        <div class="chart-wrap" data-alt="Line chart of India's total CO₂-equivalent and CO₂ emissions in billion tonnes, by year."></div>
+    </div>
+</div>
+<div class="charts-grid follow">
+    <div class="chart-card">
+        <div class="chart-card-head">
+            <h3><iconify-icon icon="mdi:calendar-month-outline" aria-hidden="true"></iconify-icon> Emissions by month (CO₂e)</h3>
+            <div class="chart-actions" data-chart="chartMonths" data-name="monthly-emissions"><button class="dl-csv" type="button">CSV</button><button class="dl-png" type="button">PNG</button></div>
+        </div>
+        <div class="chart-wrap" data-alt="Line chart of India&#39;s emissions in each month of the latest full year and of the year so far."></div>
+    </div>
+    <div class="chart-card">
+        <div class="chart-card-head">
+            <h3><iconify-icon icon="mdi:chart-bar" aria-hidden="true"></iconify-icon> Emissions by sector (CO₂e)</h3>
+            <div class="chart-actions" data-chart="chartSectors" data-name="sectors"><button class="dl-csv" type="button">CSV</button><button class="dl-png" type="button">PNG</button></div>
+        </div>
+        <div class="chart-wrap" data-alt="Bar chart of India&#39;s emissions by sector in the latest full year, largest first."></div>
     </div>
 </div>
 
-<div class="section-title"><iconify-icon icon="mdi:molecule"></iconify-icon>Gas Composition &amp; Global Share</div>
+<h2 class="section-title"><iconify-icon icon="mdi:molecule" aria-hidden="true"></iconify-icon>Gases and share of the world</h2>
 <div class="charts-grid">
     <div class="chart-card">
         <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:chart-donut"></iconify-icon> Share by gas (latest year, in CO₂e)</h3>
-            <div class="chart-actions" data-chart="chartGas" data-name="gas-share"><button class="dl-csv">CSV</button><button class="dl-png">PNG</button></div>
+            <h3><iconify-icon icon="mdi:chart-donut" aria-hidden="true"></iconify-icon> Emissions by gas (CO₂e)</h3>
+            <div class="chart-actions" data-chart="chartGas" data-name="gas-share"><button class="dl-csv" type="button">CSV</button><button class="dl-png" type="button">PNG</button></div>
         </div>
-        <div class="chart-wrap" data-alt="Doughnut chart of India's latest-year emissions split into CO₂, methane and nitrous oxide, all expressed in CO₂-equivalent."><canvas id="chartGas" role="img" aria-label="Doughnut chart of India's latest-year emissions split into CO₂, methane and nitrous oxide, all expressed in CO₂-equivalent."></canvas></div>
+        <div class="chart-wrap" data-alt="Doughnut chart of India's emissions in the latest full year by gas, in CO₂-equivalent."></div>
     </div>
     <div class="chart-card">
         <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:earth"></iconify-icon> India's share of world emissions</h3>
-            <div class="chart-actions" data-chart="chartGlobal" data-name="india-vs-world"><button class="dl-csv">CSV</button><button class="dl-png">PNG</button></div>
+            <h3><iconify-icon icon="mdi:earth" aria-hidden="true"></iconify-icon> India's share of world emissions</h3>
+            <div class="chart-actions" data-chart="chartGlobal" data-name="india-vs-world"><button class="dl-csv" type="button">CSV</button><button class="dl-png" type="button">PNG</button></div>
         </div>
-        <div class="chart-wrap" data-alt="Bar chart of India's share of world emissions for CO₂, methane, nitrous oxide and total CO₂-equivalent, in percent."><canvas id="chartGlobal" role="img" aria-label="Bar chart of India's share of world emissions for CO₂, methane, nitrous oxide and total CO₂-equivalent, in percent."></canvas></div>
+        <div class="chart-wrap" data-alt="Bar chart of India's share of world emissions for CO₂, methane, nitrous oxide and total CO₂-equivalent, in percent."></div>
     </div>
 </div>
 
-<div class="section-title"><iconify-icon icon="mdi:factory"></iconify-icon>Top Emitting Facilities<small>By CO₂e (latest year)</small></div>
+<h2 class="section-title"><iconify-icon icon="mdi:factory" aria-hidden="true"></iconify-icon>Largest plants<small>By CO₂e</small></h2>
 <div class="charts-grid">
     <div class="chart-card span-2">
         <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:lightning-bolt"></iconify-icon> Top 10 power plants</h3>
-            <div class="chart-actions" data-chart="chartPower" data-name="top-power-plants"><button class="dl-csv">CSV</button><button class="dl-png">PNG</button></div>
+            <h3><iconify-icon icon="mdi:lightning-bolt" aria-hidden="true"></iconify-icon> Ten largest power plants</h3>
+            <div class="chart-actions" data-chart="chartPower" data-name="top-power-plants"><button class="dl-csv" type="button">CSV</button><button class="dl-png" type="button">PNG</button></div>
         </div>
-        <div class="chart-wrap tall" data-alt="Horizontal bar chart of India's top 10 power plants ranked by CO₂-equivalent emissions."><canvas id="chartPower" role="img" aria-label="Horizontal bar chart of India's top 10 power plants ranked by CO₂-equivalent emissions."></canvas></div>
+        <div class="chart-wrap tall" data-alt="Bar chart of India's ten largest power plants by CO₂-equivalent emissions."></div>
     </div>
     <div class="chart-card span-2">
         <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:hammer-wrench"></iconify-icon> Top 10 steel plants</h3>
-            <div class="chart-actions" data-chart="chartSteel" data-name="top-steel-plants"><button class="dl-csv">CSV</button><button class="dl-png">PNG</button></div>
+            <h3><iconify-icon icon="mdi:hammer-wrench" aria-hidden="true"></iconify-icon> Ten largest iron and steel plants</h3>
+            <div class="chart-actions" data-chart="chartSteel" data-name="top-steel-plants"><button class="dl-csv" type="button">CSV</button><button class="dl-png" type="button">PNG</button></div>
         </div>
-        <div class="chart-wrap tall" data-alt="Horizontal bar chart of India's top 10 iron-and-steel plants ranked by CO₂-equivalent emissions."><canvas id="chartSteel" role="img" aria-label="Horizontal bar chart of India's top 10 iron-and-steel plants ranked by CO₂-equivalent emissions."></canvas></div>
+        <div class="chart-wrap tall" data-alt="Bar chart of India's ten largest iron and steel plants by CO₂-equivalent emissions."></div>
     </div>
 </div>
 
-<div class="section-title"><iconify-icon icon="mdi:lightbulb-outline"></iconify-icon>Key Insights</div>
+<h2 class="section-title"><iconify-icon icon="mdi:lightbulb-outline" aria-hidden="true"></iconify-icon>What the figures show</h2>
 <div class="insights" id="insightsGrid"></div>
 
 </div><!-- /dashboardContent -->
@@ -347,310 +403,229 @@ This dashboard renders interactive charts with JavaScript. Please enable JavaScr
 
 <footer class="im-footer">
     <iconify-icon icon="mdi:earth" aria-hidden="true"></iconify-icon>
-    <span>An ImpactMojo Project</span>
+    <span>An ImpactMojo project</span>
     <span class="sep">|</span>
     <span>&copy; <span id="copyrightYear"></span> <a href="https://www.impactmojo.in" target="_blank" rel="noopener">ImpactMojo</a></span>
     <span class="sep">|</span>
-    <span>Live data: <a href="https://climatetrace.org" target="_blank" rel="noopener">Climate TRACE</a> &middot; <a href="https://api.climatetrace.org/v6/swagger/index.html" target="_blank" rel="noopener">API docs</a></span>
+    <span>Source: <a href="https://climatetrace.org/data" target="_blank" rel="noopener">Climate TRACE</a> (CC BY 4.0), through its <a href="https://api.climatetrace.org/v7" target="_blank" rel="noopener">public API</a></span>
     <span class="sep">|</span>
-    <a href="https://www.impactmojo.in/live-projects.html" target="_blank" rel="noopener">More Live Projects</a>
+    <a href="https://www.impactmojo.in/live-projects.html" target="_blank" rel="noopener">More live projects</a>
     <p class="im-footer-contact">Need help setting out your story, what sets your work apart, the context, the return on investment and the projections? Pinpoint Ventures can help. Write to <a href="mailto:hello@pinpointventures.in?subject=Enquiry%20from%20climatetrace.impactmojo.in">hello@pinpointventures.in</a> or message on <a href="https://wa.me/919871777110?text=Hi%20Pinpoint%20Ventures%2C%20I%20found%20you%20through%20climatetrace.impactmojo.in.%20I%27d%20like%20to%20discuss%20a%20research%20or%20advisory%20engagement." target="_blank" rel="noopener">WhatsApp</a>.</p>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const API = 'https://api.climatetrace.org/v6';
-// Rolling window: Climate TRACE publishes annual inventories with a ~1-year lag,
-// so the previous calendar year is the newest complete year available. This keeps
-// the dashboard current automatically instead of freezing on a hardcoded year.
-const LATEST = new Date().getFullYear() - 1;
-const YEARS = Array.from({ length: 6 }, (_, i) => LATEST - 5 + i);
-const FETCH_TIMEOUT_MS = 15000;
-const CACHE_PREFIX = 'ct:v1:';
+// ─── CONFIG ─────────────────────────────────────────────────────────────
+// v7 is the version Climate TRACE documents. It gives months, sectors and
+// single plants for a chosen year. v6 still answers and is the only one that
+// returns the country total, the world total and the rank in one request. Its
+// total equals the v7 total without forestry and land use.
+const V6 = 'https://api.climatetrace.org/v6';
+const V7 = 'https://api.climatetrace.org/v7';
+const TREND_YEARS = 10;
+const FETCH_TIMEOUT_MS = 20000;
+const CACHE_PREFIX = 'ct:v2:';
 const CACHE_TTL_MS = 60 * 60 * 1000;
+const N2O_GWP100 = 273; // IPCC Sixth Assessment Report
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const SECTORS = {
+    'power': 'Power', 'manufacturing': 'Manufacturing', 'agriculture': 'Agriculture',
+    'fossil-fuel-operations': 'Fossil fuel operations', 'buildings': 'Buildings', 'transportation': 'Transport',
+    'waste': 'Waste', 'fluorinated-gases': 'Fluorinated gases', 'mineral-extraction': 'Mineral extraction'
+};
 
 const fmt = {
     bt: v => (v / 1e9).toFixed(2) + ' Bt',
-    mt: v => (v / 1e6).toFixed(1) + ' Mt',
+    mt: v => (v / 1e6).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' Mt',
     pct: v => v.toFixed(1) + '%'
 };
 
-const state = { theme: null, data: null };
+const state = { theme: null, themeChosen: false, data: null };
+
+// ─── Chart helpers ──────────────────────────────────────────────────────
+// Everything a chart shows is kept in chartData, so the table, the CSV and the
+// text alternative still work when the chart library does not load.
 const chartRegistry = {};
+const chartData = {};
+const REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-function readVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function readVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function cardOf(id) { return document.querySelector('[data-chart="' + id + '"]')?.closest('.chart-card') || null; }
+function has(v) { return v !== null && v !== undefined && Number.isFinite(v); }
 
-function cacheGet(k) { try { const r = sessionStorage.getItem(CACHE_PREFIX + k); if (!r) return null; const o = JSON.parse(r); if (Date.now() - o.t > CACHE_TTL_MS) return null; return o.d; } catch (_) { return null; } }
-function cacheSet(k, d) { try { sessionStorage.setItem(CACHE_PREFIX + k, JSON.stringify({ t: Date.now(), d })); } catch (_) {} }
-
-async function fetchJSON(url) {
-    const cached = cacheGet(url);
-    if (cached) return cached;
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
-    try {
-        const res = await fetch(url, { signal: ctrl.signal });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const json = await res.json();
-        cacheSet(url, json);
-        return json;
-    } finally { clearTimeout(timer); }
-}
-
-async function fetchYearTotals() {
-    const out = await Promise.allSettled(YEARS.map(y =>
-        fetchJSON(`${API}/country/emissions?countries=IND&since=${y}&to=${y}`)
-    ));
-    return YEARS.map((year, i) => {
-        if (out[i].status !== 'fulfilled') return { year, ...zero() };
-        const arr = out[i].value;
-        if (!Array.isArray(arr) || !arr.length) return { year, ...zero() };
-        const r = arr[0];
-        return { year, ...r.emissions, world: r.worldEmissions, rank: r.rank };
-    });
-}
-function zero() { return { co2: 0, ch4: 0, n2o: 0, co2e_100yr: 0, co2e_20yr: 0, world: null, rank: null }; }
-
-async function fetchTopAssets(subsector, limit) {
-    // Use `subsectors` (not `sectors`): the v6 assets endpoint ignores the coarse
-    // `sectors` filter and leaks other subsectors into the result. Fetch a generous
-    // pool then sort/slice client-side, the endpoint doesn't reliably honour
-    // sortBy/sortOrder, so we rank by emissions ourselves.
-    const url = `${API}/assets?countries=IND&subsectors=${subsector}&limit=${limit * 6}&sortBy=co2e_100yr&sortOrder=desc&since=${LATEST}&to=${LATEST}`;
-    try {
-        const json = await fetchJSON(url);
-        const list = Array.isArray(json) ? json : (json.assets || json.data || []);
-        return list.map(a => {
-            // v6 assets shape: emissions live in EmissionsSummary[{Gas, EmissionsQuantity}] (tonnes).
-            const es = Array.isArray(a.EmissionsSummary) ? a.EmissionsSummary : [];
-            const row = es.find(e => e.Gas === 'co2e_100yr') || es[0] || {};
-            let co2e = row.EmissionsQuantity ?? a.co2e_100yr ?? a.co2e ?? 0;
-            co2e = typeof co2e === 'number' ? co2e : (parseFloat(co2e) || 0);
-            const owner = (Array.isArray(a.Owners) && a.Owners[0] && a.Owners[0].CompanyName) || a.Owner || a.owner || '';
-            return {
-                name: a.Name || a.name || 'Unnamed',
-                co2e,
-                owner,
-                assetType: a.AssetType || a.Sector || ''
-            };
-        }).filter(a => a.co2e > 0)
-          .sort((x, y) => y.co2e - x.co2e)
-          .slice(0, limit);
-    } catch (_) { return []; }
-}
-
-function destroyChart(id) { if (chartRegistry[id]) { chartRegistry[id].destroy(); delete chartRegistry[id]; } }
-function ensureCanvas(id) {
-    const card = document.querySelector('[data-chart="' + id + '"]')?.closest('.chart-card');
-    const wrap = card?.querySelector('.chart-wrap');
-    if (!wrap) return null;
-    if (!document.getElementById(id)) {
-        const alt = (wrap.getAttribute('data-alt') || '').replace(/"/g, '&quot;');
-        wrap.innerHTML = '<canvas id="' + id + '" role="img" aria-label="' + alt + '"></canvas>';
-    }
-    return document.getElementById(id);
-}
-function setActionsEnabled(id, on) {
-    const grp = document.querySelector('[data-chart="' + id + '"]');
-    if (grp) grp.querySelectorAll('button').forEach(b => b.disabled = !on);
-}
-function showEmpty(id, msg) {
-    const card = document.querySelector('[data-chart="' + id + '"]')?.closest('.chart-card');
-    const wrap = card?.querySelector('.chart-wrap');
-    if (wrap) wrap.innerHTML = '<div class="chart-empty">' + (msg || 'No data') + '</div>';
-    setActionsEnabled(id, false);
-}
 function baseScales(opts) {
     opts = opts || {};
     const axis = readVar('--text-dim'), grid = readVar('--grid');
+    const x = { color: axis, maxTicksLimit: opts.maxTicks || 10 };
+    const y = { color: axis, autoSkip: !opts.allRows };
+    // Leave the key out when there is no callback. An undefined one replaces
+    // the library's own, and a category axis then prints 0, 1, 2 for its labels.
+    if (opts.xCallback) x.callback = opts.xCallback;
+    if (opts.yCallback) y.callback = opts.yCallback;
     return {
-        x: { ticks: { color: axis, callback: opts.xCallback }, grid: { color: grid }, beginAtZero: !!opts.xZero },
-        y: { ticks: { color: axis, callback: opts.yCallback }, grid: { color: grid }, beginAtZero: opts.yZero !== false }
+        x: { ticks: x, grid: { color: grid }, beginAtZero: !!opts.xZero },
+        y: { ticks: y, grid: { color: grid }, beginAtZero: !!opts.yZero }
     };
 }
-function makeLine(id, datasets, labels, fmtFn) {
-    const c = ensureCanvas(id);
-    if (!c || !labels.length) return showEmpty(id);
+
+function destroyChart(id) {
+    if (chartRegistry[id]) { chartRegistry[id].destroy(); delete chartRegistry[id]; }
+}
+
+function setActionsEnabled(id, on) {
+    const grp = document.querySelector('[data-chart="' + id + '"]');
+    if (!grp) return;
+    const csv = grp.querySelector('.dl-csv'), png = grp.querySelector('.dl-png');
+    if (csv) csv.disabled = !on;
+    if (png) png.disabled = !on || !chartRegistry[id];
+}
+
+function setNote(id, text) {
+    const card = cardOf(id);
+    if (!card) return;
+    let p = card.querySelector('.chart-note');
+    if (!p) { p = document.createElement('p'); p.className = 'chart-note'; card.appendChild(p); }
+    p.textContent = text || '';
+}
+
+function showEmpty(id, msg) {
     destroyChart(id);
+    delete chartData[id];
+    const card = cardOf(id);
+    if (!card) return;
+    card.querySelector('.chart-wrap').innerHTML = '<div class="chart-empty">' + esc(msg || 'No data available for this range') + '</div>';
+    card.querySelector('details.data-table')?.remove();
+    setNote(id, '');
+    setActionsEnabled(id, false);
+}
+
+// One sentence for a screen reader: what the chart is, and where it starts and ends.
+function describe(alt, d) {
+    const parts = d.datasets.map(s => {
+        const pts = d.labels.map((l, i) => [l, s.data[i]]).filter(p => has(p[1]));
+        if (!pts.length) return '';
+        const a = pts[0], b = pts[pts.length - 1];
+        if (d.kind === 'bar') return s.label + ': ' + pts.length + ' bars, from ' + a[0] + ' at ' + d.fmt(a[1]) + ' to ' + b[0] + ' at ' + d.fmt(b[1]) + '.';
+        if (d.kind === 'doughnut') return pts.map(p => p[0] + ' ' + d.fmt(p[1])).join(', ') + '.';
+        return s.label + ': ' + d.fmt(a[1]) + ' in ' + a[0] + (pts.length > 1 ? ', ' + d.fmt(b[1]) + ' in ' + b[0] : '') + '.';
+    }).filter(Boolean);
+    return alt + ' ' + parts.join(' ') + ' The full figures are in the table below the chart.';
+}
+
+function renderTable(id, d) {
+    const card = cardOf(id);
+    let box = card.querySelector('details.data-table');
+    if (!box) {
+        box = document.createElement('details');
+        box.className = 'data-table';
+        card.appendChild(box);
+    }
+    const title = card.querySelector('h3').textContent.trim();
+    const rows = d.labels.map((lab, i) => {
+        if (d.kind === 'line' && !d.datasets.some(s => has(s.data[i]))) return '';
+        return '<tr><th scope="row">' + esc(lab) + '</th>' + d.datasets.map(s => '<td>' + (has(s.data[i]) ? esc(d.fmt(s.data[i])) : 'No figure') + '</td>').join('') + '</tr>';
+    }).join('');
+    box.innerHTML = '<summary>Show the figures as a table</summary><div class="table-scroll" tabindex="0" role="region" aria-label="' + esc(title) + ', table"><table><caption class="sr-only">' + esc(title) + '</caption><thead><tr><th scope="col">' + esc(d.axis) + '</th>' +
+        d.datasets.map(s => '<th scope="col">' + esc(s.label) + '</th>').join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+}
+
+function drawChart(id, d, config) {
+    const card = cardOf(id);
+    if (!card) return;
+    if (!d.labels.length || !d.datasets.some(s => s.data.some(has))) return showEmpty(id);
+    destroyChart(id);
+    chartData[id] = d;
+    const wrap = card.querySelector('.chart-wrap');
+    if (typeof Chart === 'undefined') {
+        wrap.innerHTML = '<div class="chart-empty">The chart library did not load. The figures are in the table below.</div>';
+    } else {
+        wrap.innerHTML = '<canvas id="' + id + '" role="img"></canvas>';
+        const c = document.getElementById(id);
+        c.setAttribute('aria-label', describe(wrap.getAttribute('data-alt') || '', d));
+        config.options.animation = REDUCED_MOTION ? false : undefined;
+        chartRegistry[id] = new Chart(c.getContext('2d'), config);
+    }
+    renderTable(id, d);
+    setActionsEnabled(id, true);
+}
+
+function makeLine(id, series, labels, fmtFn, axisName) {
     const axis = readVar('--text-dim');
-    chartRegistry[id] = new Chart(c.getContext('2d'), {
+    const datasets = series.map(s => ({
+        label: s.label, data: s.data, borderColor: s.color, backgroundColor: s.color, fill: false,
+        tension: 0, pointRadius: 2, borderWidth: 2, spanGaps: true,
+        // A dashed stretch joins two years that have no published figure between them.
+        segment: { borderDash: c => (c.p1DataIndex - c.p0DataIndex > 1 ? [4, 4] : undefined) }
+    }));
+    drawChart(id, { kind: 'line', axis: axisName || 'Year', labels, datasets, fmt: fmtFn }, {
         type: 'line', data: { labels, datasets },
         options: {
             responsive: true, maintainAspectRatio: false,
             interaction: { intersect: false, mode: 'index' },
-            plugins: { legend: { display: datasets.length > 1, labels: { color: axis, font: { size: 11 } } }, tooltip: { callbacks: { label: c => c.dataset.label + ': ' + (fmtFn ? fmtFn(c.parsed.y) : c.parsed.y.toFixed(2)) } } },
-            scales: baseScales({ yZero: false })
+            plugins: {
+                legend: { display: datasets.length > 1, labels: { color: axis, font: { size: 11 } } },
+                tooltip: { callbacks: { label: c => c.dataset.label + ': ' + (has(c.parsed.y) ? fmtFn(c.parsed.y) : 'no figure') } }
+            },
+            scales: baseScales({ yCallback: v => fmtFn(v) })
         }
     });
-    setActionsEnabled(id, true);
 }
+
 function makeBar(id, labels, values, color, fmtFn, opts) {
     opts = opts || {};
-    const c = ensureCanvas(id);
-    if (!c || !labels.length) return showEmpty(id);
-    destroyChart(id);
-    chartRegistry[id] = new Chart(c.getContext('2d'), {
+    const datasets = [{ label: opts.label || 'Value', data: values, backgroundColor: color, borderRadius: 4, maxBarThickness: opts.maxBarThickness || 26 }];
+    const key = opts.horizontal ? 'x' : 'y';
+    const max = window.innerWidth < 600 ? 19 : 36;
+    drawChart(id, { kind: 'bar', axis: opts.axis || 'Item', labels, datasets, fmt: fmtFn }, {
         type: 'bar',
-        data: { labels, datasets: [{ label: opts.label || 'Value', data: values, backgroundColor: color, borderRadius: 6, maxBarThickness: opts.maxBarThickness || 26 }] },
+        data: { labels: labels.map(l => l.length > max ? l.slice(0, max - 2).trimEnd() + '…' : l), datasets },
         options: {
             indexAxis: opts.horizontal ? 'y' : 'x',
             responsive: true, maintainAspectRatio: false,
-            plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => fmtFn ? fmtFn(c.parsed[opts.horizontal ? 'x' : 'y']) : c.parsed[opts.horizontal ? 'x' : 'y'] } } },
-            scales: baseScales({ yZero: !opts.horizontal, xZero: !!opts.horizontal, yCallback: opts.horizontal ? undefined : fmtFn })
+            plugins: { legend: { display: false }, tooltip: { callbacks: { title: c => labels[c[0].dataIndex], label: c => fmtFn(c.parsed[key]) } } },
+            scales: baseScales({ yZero: !opts.horizontal, xZero: !!opts.horizontal, allRows: opts.horizontal, maxTicks: 6,
+                xCallback: opts.horizontal ? (v => (opts.tick || fmtFn)(v)) : undefined, yCallback: opts.horizontal ? undefined : (v => (opts.tick || fmtFn)(v)) })
         }
     });
-    setActionsEnabled(id, true);
 }
-function makeDoughnut(id, labels, values, colors, fmtFn) {
-    const c = ensureCanvas(id);
-    if (!c || !labels.length) return showEmpty(id);
-    destroyChart(id);
+
+function makeDoughnut(id, labels, values, colors, fmtFn, axisName) {
     const axis = readVar('--text-dim');
-    chartRegistry[id] = new Chart(c.getContext('2d'), {
+    drawChart(id, { kind: 'doughnut', axis: axisName || 'Item', labels, datasets: [{ label: 'Value', data: values }], fmt: fmtFn }, {
         type: 'doughnut',
         data: { labels, datasets: [{ data: values, backgroundColor: colors, borderColor: readVar('--surface'), borderWidth: 2 }] },
-        options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'right', labels: { color: axis, font: { size: 11 }, boxWidth: 12, padding: 10 } }, tooltip: { callbacks: { label: c => c.label + ': ' + (fmtFn ? fmtFn(c.parsed) : c.parsed.toFixed(1)) } } } }
+        options: {
+            responsive: true, maintainAspectRatio: false, cutout: '62%',
+            plugins: {
+                legend: { position: 'bottom', labels: { color: axis, font: { size: 11 }, boxWidth: 12, padding: 10 } },
+                tooltip: { callbacks: { label: c => c.label + ': ' + fmtFn(c.parsed) } }
+            }
+        }
     });
-    setActionsEnabled(id, true);
 }
 
-function renderKPIs(d) {
-    const latest = d.totals.find(t => t.year === LATEST) || d.totals[d.totals.length - 1];
-    const sharePct = latest.world?.co2e_100yr ? (latest.co2e_100yr / latest.world.co2e_100yr) * 100 : null;
-    const cards = [
-        { icon: 'mdi:cloud-outline',     label: 'Total CO₂e (100-yr GWP)', value: fmt.bt(latest.co2e_100yr),                  trend: latest.year, color: 'accent' },
-        { icon: 'mdi:smog',              label: 'CO₂',                          value: fmt.bt(latest.co2),                         trend: latest.year, color: 'accent-2' },
-        { icon: 'mdi:weather-windy',     label: 'Methane (CH₄)',                value: fmt.mt(latest.ch4),                         trend: latest.year, color: 'accent-amber' },
-        { icon: 'mdi:water-outline',     label: 'Nitrous oxide (N₂O)',          value: fmt.mt(latest.n2o),                         trend: latest.year, color: 'accent-purple' },
-        { icon: 'mdi:trophy-outline',    label: 'Global rank',                      value: latest.rank ? '#' + latest.rank : '—',     trend: 'by total CO₂e',  color: 'accent-red' },
-        { icon: 'mdi:percent-outline',   label: 'Share of world emissions',         value: sharePct != null ? sharePct.toFixed(1) + '%' : '—', trend: 'CO₂e (100-yr)',  color: 'accent-pink' }
-    ];
-    document.getElementById('kpiGrid').innerHTML = cards.map(c => `
-        <div class="kpi-card" style="--kpi-color:var(--${c.color});--kpi-bg:color-mix(in srgb, var(--${c.color}) 14%, transparent)">
-            <div class="kpi-icon"><iconify-icon icon="${c.icon}"></iconify-icon></div>
-            <div class="kpi-label">${c.label}</div>
-            <div class="kpi-value">${c.value}</div>
-            <div class="kpi-trend">${c.trend}</div>
-        </div>
-    `).join('');
-    document.getElementById('latestYearLabel').textContent = latest.year;
+// ─── Export (CSV / PNG) ─────────────────────────────────────────────────
+function csvCell(v) {
+    const s = v === null || v === undefined ? '' : String(v);
+    return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
 }
-
-// Split a year's total CO₂e (100-yr) into CO₂ / CH₄ / N₂O components that SUM to the
-// reported total. CO₂ maps 1:1 (GWP=1); the remainder is apportioned between CH₄ and
-// N₂O by their AR6 GWP-100-weighted masses (~29.8 CH₄, ~273 N₂O). This keeps the gas
-// doughnut and the methane-share insight consistent with the headline KPI.
-function gasCo2e(latest) {
-    const co2 = latest.co2 || 0;
-    const rem = Math.max(0, (latest.co2e_100yr || 0) - co2);
-    const ch4w = (latest.ch4 || 0) * 29.8, n2ow = (latest.n2o || 0) * 273;
-    const wsum = ch4w + n2ow || 1;
-    return { co2, ch4: rem * ch4w / wsum, n2o: rem * n2ow / wsum };
-}
-
-function renderInsights(d) {
-    const out = [];
-    // Only compare years that actually returned data, a failed fetch yields 0 and
-    // would otherwise produce "rose Infinity%" or spurious swings.
-    const nz = d.totals.filter(t => t.co2e_100yr > 0);
-    if (nz.length >= 2) {
-        const a = nz[0], b = nz[nz.length - 1];
-        const change = (b.co2e_100yr / a.co2e_100yr - 1) * 100;
-        const verb = change >= 0 ? 'rose' : 'fell';
-        out.push(`<strong>Total CO₂e</strong> ${verb} ${Math.abs(change).toFixed(0)}% from ${a.year} (${fmt.bt(a.co2e_100yr)}) to ${b.year} (${fmt.bt(b.co2e_100yr)}). India's emissions are driven by power, industry and transport scaling with the economy.`);
-    }
-    const latest = nz.length ? nz[nz.length - 1] : d.totals[d.totals.length - 1];
-    if (latest.world?.co2e_100yr) {
-        const sharePct = ((latest.co2e_100yr / latest.world.co2e_100yr) * 100).toFixed(1);
-        const rankTxt = latest.rank ? `, the world's #${latest.rank} emitter by total CO₂e` : '';
-        out.push(`<strong>India contributes ${sharePct}%</strong> of global GHG emissions in ${latest.year}${rankTxt}. Per-capita emissions remain well below the OECD average despite the absolute total.`);
-    }
-    if (latest.co2 && latest.ch4) {
-        const ch4Co2eShare = (gasCo2e(latest).ch4 / latest.co2e_100yr * 100).toFixed(0);
-        out.push(`<strong>Methane matters</strong>: on a 100-yr GWP basis, CH₄ accounts for roughly ${ch4Co2eShare}% of India's CO₂e total, reflecting a large agriculture and waste footprint.`);
-    }
-    if (d.power.length) {
-        const coal = d.power.filter(a => /coal/i.test(a.assetType)).length;
-        out.push(`<strong>Power dominates</strong> the largest-emitter list: ${coal} of the top ${d.power.length} are coal-fired thermal plants, many operated by NTPC and other state utilities.`);
-    }
-    document.getElementById('insightsGrid').innerHTML = out.length ? out.map(t => `<div class="insight">${t}</div>`).join('') : '<div class="insight">Insights unavailable.</div>';
-}
-
-function renderAll(d) {
-    renderKPIs(d);
-
-    const labels = d.totals.map(t => String(t.year));
-    makeLine('chartTrend',
-        [
-            { label: 'CO₂e (100-yr GWP)', data: d.totals.map(t => t.co2e_100yr), borderColor: readVar('--accent'),    backgroundColor: 'rgba(16,185,129,0.18)', fill: true,  tension: 0.3, pointRadius: 3, borderWidth: 2 },
-            { label: 'CO₂',                data: d.totals.map(t => t.co2),         borderColor: readVar('--accent-2'),  backgroundColor: 'rgba(14,165,233,0.10)', fill: false, tension: 0.3, pointRadius: 3, borderWidth: 2 },
-        ], labels, fmt.bt);
-
-    const latest = d.totals[d.totals.length - 1];
-    const gas = gasCo2e(latest);
-    makeDoughnut('chartGas',
-        ['CO₂', 'CH₄ (in CO₂e)', 'N₂O (in CO₂e)'],
-        [gas.co2, gas.ch4, gas.n2o],
-        [readVar('--accent-2'), readVar('--accent-amber'), readVar('--accent-purple')],
-        v => fmt.bt(v));
-
-    if (latest.world?.co2e_100yr) {
-        makeBar('chartGlobal',
-            ['CO₂', 'CH₄', 'N₂O', 'CO₂e (100-yr)'],
-            [latest.co2 / latest.world.co2 * 100, latest.ch4 / latest.world.ch4 * 100, latest.n2o / latest.world.n2o * 100, latest.co2e_100yr / latest.world.co2e_100yr * 100],
-            readVar('--accent'),
-            v => v.toFixed(1) + '%',
-            { label: 'India share of world (%)' });
-    } else {
-        showEmpty('chartGlobal');
-    }
-
-    if (d.power.length) {
-        makeBar('chartPower',
-            d.power.map(a => a.name.length > 36 ? a.name.slice(0, 33) + '…' : a.name),
-            d.power.map(a => a.co2e),
-            readVar('--accent-red'), fmt.mt,
-            { horizontal: true, maxBarThickness: 22, label: 'CO₂e' });
-    } else {
-        showEmpty('chartPower', 'Power-plant data unavailable from API right now');
-    }
-
-    if (d.steel.length) {
-        makeBar('chartSteel',
-            d.steel.map(a => a.name.length > 36 ? a.name.slice(0, 33) + '…' : a.name),
-            d.steel.map(a => a.co2e),
-            readVar('--accent-amber'), fmt.mt,
-            { horizontal: true, maxBarThickness: 22, label: 'CO₂e' });
-    } else {
-        showEmpty('chartSteel', 'Steel-plant data unavailable from API right now');
-    }
-
-    renderInsights(d);
-}
-
+function toCSV(rows) { return '\uFEFF' + rows.map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n'; }
 function chartCSV(id) {
-    const ch = chartRegistry[id]; if (!ch) return null;
-    const labels = ch.data.labels, sets = ch.data.datasets;
-    const head = ['label'].concat(sets.map(s => s.label || 'value'));
-    const rows = labels.map((lab, i) => [lab].concat(sets.map(s => s.data[i] != null ? s.data[i] : '')));
-    return [head.join(',')].concat(rows.map(r => r.join(','))).join('\n');
+    const d = chartData[id];
+    if (!d) return null;
+    const rows = [[d.axis].concat(d.datasets.map(s => s.label))];
+    d.labels.forEach((lab, i) => {
+        if (d.datasets.some(s => has(s.data[i]))) rows.push([lab].concat(d.datasets.map(s => has(s.data[i]) ? s.data[i] : '')));
+    });
+    return toCSV(rows);
 }
-function downloadCSV(id, name) {
-    const csv = chartCSV(id); if (!csv) return;
-    triggerDownload(URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })), name + '_' + LATEST + '.csv');
+function saveText(text, filename) {
+    triggerDownload(URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' })), filename);
     showToast('CSV downloaded');
-}
-function downloadPNG(id, name) {
-    const ch = chartRegistry[id]; if (!ch) return;
-    const off = document.createElement('canvas');
-    off.width = ch.canvas.width; off.height = ch.canvas.height;
-    const ctx = off.getContext('2d');
-    ctx.fillStyle = readVar('--surface') || '#1c1c22';
-    ctx.fillRect(0, 0, off.width, off.height);
-    ctx.drawImage(ch.canvas, 0, 0);
-    triggerDownload(off.toDataURL('image/png'), name + '_' + LATEST + '.png');
-    showToast('PNG downloaded');
 }
 function triggerDownload(href, filename) {
     const a = document.createElement('a');
@@ -658,76 +633,330 @@ function triggerDownload(href, filename) {
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     if (href.startsWith('blob:')) setTimeout(() => URL.revokeObjectURL(href), 1000);
 }
+function downloadPNG(id, filename) {
+    const ch = chartRegistry[id];
+    if (!ch) return;
+    const off = document.createElement('canvas');
+    off.width = ch.canvas.width; off.height = ch.canvas.height;
+    const ctx = off.getContext('2d');
+    ctx.fillStyle = readVar('--surface') || '#1c1c22';
+    ctx.fillRect(0, 0, off.width, off.height);
+    ctx.drawImage(ch.canvas, 0, 0);
+    triggerDownload(off.toDataURL('image/png'), filename);
+    showToast('PNG downloaded');
+}
 
+// ─── Header, theme and toast ────────────────────────────────────────────
 let toastTimer;
-function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 1800); }
-
-function applyTheme(t) {
-    state.theme = t;
-    document.documentElement.setAttribute('data-theme', t);
-    try { localStorage.setItem('ct.theme', t); } catch (_) {}
-    if (state.data) renderAll(state.data);
+function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
 }
-function resolveTheme() {
-    let stored = null;
-    try { stored = localStorage.getItem('ct.theme'); } catch (_) {}
-    if (stored === 'dark' || stored === 'light') return stored;
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-}
+function formatDate(d) { return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }); }
 
 function toggleDropdown(btn) {
-    if (window.innerWidth > 880) return;
     const li = btn.closest('.has-dropdown');
     if (!li) return;
-    const open = li.classList.toggle('open');
+    const open = !li.classList.contains('open');
+    closeDropdowns();
+    li.classList.toggle('open', open);
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
-document.addEventListener('click', e => { if (!e.target.closest('.im-header')) document.querySelectorAll('.has-dropdown.open').forEach(li => li.classList.remove('open')); });
+function closeDropdowns() {
+    document.querySelectorAll('.has-dropdown.open').forEach(li => {
+        li.classList.remove('open');
+        li.querySelector('.nav-trigger').setAttribute('aria-expanded', 'false');
+    });
+}
+document.addEventListener('click', e => { if (!e.target.closest('.has-dropdown')) closeDropdowns(); });
+document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const open = document.querySelector('.has-dropdown.open .nav-trigger');
+    closeDropdowns();
+    if (open) return open.focus();
+    const nav = document.getElementById('navLinks'), btn = document.getElementById('mobileMenuToggle');
+    if (nav.classList.contains('open')) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+});
 
-async function load() {
-    document.getElementById('loadingState').style.display = 'block';
-    document.getElementById('errorMsg').style.display = 'none';
+function wireCards(nameFor) {
+    document.querySelectorAll('.chart-actions').forEach(grp => {
+        const id = grp.dataset.chart, name = grp.dataset.name;
+        const title = grp.closest('.chart-card').querySelector('h3').textContent.trim();
+        const csv = grp.querySelector('.dl-csv'), png = grp.querySelector('.dl-png');
+        csv.setAttribute('aria-label', 'CSV: ' + title);
+        png.setAttribute('aria-label', 'PNG: ' + title);
+        csv.addEventListener('click', () => { const t = chartCSV(id); if (t) saveText(t, nameFor(name) + '.csv'); });
+        png.addEventListener('click', () => downloadPNG(id, nameFor(name) + '.png'));
+    });
+    document.getElementById('mobileMenuToggle').addEventListener('click', e => {
+        const open = document.getElementById('navLinks').classList.toggle('open');
+        e.currentTarget.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+}
+
+// ─── Fetch ──────────────────────────────────────────────────────────────
+let oldestFetch = null;
+async function fetchJSON(url) {
+    const seen = t => { if (!oldestFetch || t < oldestFetch) oldestFetch = t; };
     try {
-        const [totals, power, steel] = await Promise.all([
-            fetchYearTotals(),
-            fetchTopAssets('electricity-generation', 10),
-            fetchTopAssets('iron-and-steel', 10)
-        ]);
-        state.data = { totals, power, steel };
-        renderAll(state.data);
-        document.getElementById('dashboardContent').style.display = 'block';
-        document.getElementById('loadingState').style.display = 'none';
-    } catch (err) {
-        console.error('Climate TRACE load failed:', err);
-        document.getElementById('errorMsg').style.display = 'block';
-        document.getElementById('loadingState').style.display = 'none';
+        const o = JSON.parse(sessionStorage.getItem(CACHE_PREFIX + url));
+        if (o && Date.now() - o.t <= CACHE_TTL_MS) { seen(o.t); return o.d; }
+    } catch (_) {}
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
+    try {
+        const res = await fetch(url, { signal: ctrl.signal });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const d = await res.json(), t = Date.now();
+        try { sessionStorage.setItem(CACHE_PREFIX + url, JSON.stringify({ t, d })); } catch (_) {}
+        seen(t);
+        return d;
+    } finally { clearTimeout(timer); }
+}
+
+// One year by month and by sector, without forestry and land use.
+async function fetchYear(year) {
+    const d = await fetchJSON(`${V7}/sources/emissions?year=${year}&gas=co2e_100yr&gadmId=IND&sectors=all_no_forest`);
+    const months = Array(12).fill(null);
+    ((d.totals && d.totals.timeseries) || []).forEach(m => { if (has(m.emissionsQuantity)) months[m.month - 1] = m.emissionsQuantity; });
+    return {
+        year, months, count: months.filter(has).length,
+        sectors: ((d.sectors && d.sectors.summaries) || []).filter(s => has(s.emissionsQuantity) && s.emissionsQuantity > 0)
+            .map(s => ({ key: s.sector, name: SECTORS[s.sector] || s.sector.replace(/-/g, ' '), co2e: s.emissionsQuantity }))
+            .sort((a, b) => b.co2e - a.co2e)
+    };
+}
+
+// The latest year with all twelve months, and the unfinished year after it.
+// The calendar alone cannot say: the figures arrive about two months late, so
+// for the first weeks of a year the year just ended is still incomplete.
+async function findYears() {
+    const now = new Date(), last = now.getFullYear() - 1;
+    try {
+        let after = null;
+        for (let y = last; y >= last - 2; y--) {
+            const d = await fetchYear(y);
+            if (d.count === 12) {
+                if (y === last) after = await fetchYear(last + 1).catch(() => null);
+                return { latest: y, full: d, part: after && after.count ? after : null };
+            }
+            after = d;
+        }
+    } catch (err) { console.warn('Climate TRACE v7 emissions:', err); }
+    return { latest: now.getMonth() >= 3 ? last : last - 1, full: null, part: null };
+}
+
+async function fetchTotals(latest) {
+    const years = Array.from({ length: TREND_YEARS + 1 }, (_, i) => latest - TREND_YEARS + i);
+    const got = await Promise.allSettled(years.map(y => fetchJSON(`${V6}/country/emissions?countries=IND&since=${y}&to=${y}`)));
+    return years.map((year, i) => {
+        const r = got[i].status === 'fulfilled' && Array.isArray(got[i].value) ? got[i].value[0] : null;
+        // A year that did not arrive is missing. It is never a zero.
+        if (!r || !r.emissions || !(r.emissions.co2e_100yr > 0)) return { year, missing: true };
+        return { year, ...r.emissions, world: r.worldEmissions || null, rank: r.rank || null };
+    });
+}
+
+async function fetchPlants(subsector, year) {
+    const list = await fetchJSON(`${V7}/sources?year=${year}&gas=co2e_100yr&gadmId=IND&subsectors=${subsector}&limit=10`);
+    return (Array.isArray(list) ? list : []).filter(a => a.emissionsQuantity > 0 && a.year === year)
+        .map(a => ({ name: a.name || 'Unnamed', co2e: a.emissionsQuantity, type: a.assetType || '' }))
+        .sort((x, y) => y.co2e - x.co2e).slice(0, 10);
+}
+
+// ─── Working out ────────────────────────────────────────────────────────
+function headline(d) {
+    const ok = d.totals.filter(t => !t.missing);
+    return ok.length ? ok[ok.length - 1] : null;
+}
+
+// The parts of a year's CO₂e. Fluorinated gases come from the sector figures
+// and methane is what remains, so the parts always add to the total.
+function gasParts(t, full) {
+    const n2o = t.n2o * N2O_GWP100, rest = t.co2e_100yr - t.co2;
+    const f = full && full.year === t.year ? full.sectors.find(s => s.key === 'fluorinated-gases') : null;
+    if (!f || !has(n2o) || rest - n2o - f.co2e < 0) return { co2: t.co2, other: rest };
+    return { co2: t.co2, ch4: rest - n2o - f.co2e, n2o, fgas: f.co2e };
+}
+
+function yearSoFar(d) {
+    if (!d.full || !d.part) return null;
+    let n = 0;
+    while (n < 12 && has(d.part.months[n])) n++;
+    if (!n) return null;
+    const sum = y => y.months.slice(0, n).reduce((a, b) => a + b, 0);
+    return { n, last: MONTHS[n - 1], now: sum(d.part), before: sum(d.full), year: d.part.year, prev: d.full.year };
+}
+function moved(a, b) {
+    const pct = Number(((b / a - 1) * 100).toFixed(1));
+    return pct === 0 ? 'almost unchanged' : (pct > 0 ? 'a rise of ' : 'a fall of ') + Math.abs(pct).toFixed(1) + '%';
+}
+function ordinal(n) {
+    const t = n % 100, e = t > 10 && t < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th';
+    return n + e;
+}
+
+// ─── Render ─────────────────────────────────────────────────────────────
+function renderKPIs(t) {
+    const note = t ? 'in ' + t.year : '';
+    const show = (v, f) => t && has(v) ? f(v) : 'Not received';
+    const share = t && t.world && t.world.co2e_100yr > 0 ? t.co2e_100yr / t.world.co2e_100yr * 100 : null;
+    const cards = [
+        { icon: 'mdi:cloud-outline',   label: 'All greenhouse gases, CO₂e',     value: show(t && t.co2e_100yr, fmt.bt), color: 'accent' },
+        { icon: 'mdi:smog',            label: 'Carbon dioxide',                 value: show(t && t.co2, fmt.bt), color: 'accent-2' },
+        { icon: 'mdi:weather-windy',   label: 'Methane, weight of the gas',      value: show(t && t.ch4, fmt.mt), color: 'accent-amber' },
+        { icon: 'mdi:water-outline',   label: 'Nitrous oxide, weight of the gas', value: show(t && t.n2o, fmt.mt), color: 'accent-purple' },
+        { icon: 'mdi:trophy-outline',  label: 'World rank by CO₂e',             value: show(t && t.rank, ordinal), color: 'accent-red' },
+        { icon: 'mdi:percent-outline', label: 'Share of world CO₂e',            value: show(share, fmt.pct), color: 'accent-pink' }
+    ];
+    document.getElementById('kpiGrid').innerHTML = cards.map(c => `
+        <div class="kpi-card" style="--kpi-color:var(--${c.color});--kpi-bg:color-mix(in srgb, var(--${c.color}) 14%, transparent)">
+            <div class="kpi-icon"><iconify-icon icon="${c.icon}" aria-hidden="true"></iconify-icon></div>
+            <div class="kpi-label">${esc(c.label)}</div>
+            <div class="kpi-value">${esc(c.value)}</div>
+            <div class="kpi-trend">${esc(note)}</div>
+        </div>
+    `).join('');
+    document.getElementById('latestYearLabel').textContent = t ? ', ' + t.year : '';
+}
+
+function renderInsights(d, t) {
+    const out = [];
+    const ok = d.totals.filter(x => !x.missing), a = ok[0];
+    if (t && a !== t) out.push(`<strong>All greenhouse gases</strong> came to ${fmt.bt(a.co2e_100yr)} of CO₂e in ${a.year} and ${fmt.bt(t.co2e_100yr)} in ${t.year}, ${moved(a.co2e_100yr, t.co2e_100yr)}.`);
+    if (t && t.world && t.world.co2e_100yr > 0) {
+        out.push(`<strong>India's share</strong> of world emissions was ${fmt.pct(t.co2e_100yr / t.world.co2e_100yr * 100)} in ${t.year}.` + (t.rank ? ` Its total was the ${t.rank === 1 ? 'largest' : ordinal(t.rank) + ' largest'} of any country.` : ''));
     }
+    const s = yearSoFar(d);
+    if (s) out.push(`<strong>${s.year} so far:</strong> ${fmt.mt(s.now)} of CO₂e ${s.n === 1 ? 'in January' : 'from January to ' + s.last}, compared with ${fmt.mt(s.before)} in the same ${s.n === 1 ? 'month' : 'months'} of ${s.prev}, ${moved(s.before, s.now)}.`);
+    if (d.full && d.full.sectors.length > 1) {
+        const all = d.full.sectors.reduce((x, y) => x + y.co2e, 0), [p, q] = d.full.sectors;
+        out.push(`<strong>${esc(p.name)}</strong> was the largest sector in ${d.full.year}, with ${fmt.pct(p.co2e / all * 100)} of emissions. ${esc(q.name)} came next with ${fmt.pct(q.co2e / all * 100)}.`);
+    }
+    if (t && !t.missing) {
+        const g = gasParts(t, d.full);
+        if (has(g.ch4)) out.push(`<strong>Methane</strong> made up about ${(g.ch4 / t.co2e_100yr * 100).toFixed(0)}% of India's CO₂e in ${t.year}, counted over 100 years.`);
+    }
+    if (d.power.length) {
+        const coal = d.power.filter(x => /coal/i.test(x.type)).length, sum = d.power.reduce((x, y) => x + y.co2e, 0);
+        const whole = t && t.year === d.latest ? `, or ${fmt.pct(sum / t.co2e_100yr * 100)} of the country's total` : '';
+        out.push(`<strong>The ${d.power.length} largest power plants</strong> emitted ${fmt.mt(sum)} of CO₂e in ${d.latest}${whole}. ${coal === d.power.length ? 'All of them burn' : coal + ' of them ' + (coal === 1 ? 'burns' : 'burn')} coal.`);
+    }
+    document.getElementById('insightsGrid').innerHTML = (out.length ? out : ['The figures needed for this section did not arrive.']).map(x => `<div class="insight">${x}</div>`).join('');
+}
+
+const LOST = 'Climate TRACE did not send these figures. Reload the page to try again.';
+
+function renderAll(d) {
+    document.querySelectorAll('.chart-note').forEach(p => { p.textContent = ''; });
+    const t = headline(d);
+    renderKPIs(t);
+
+    if (t) {
+        const col = k => d.totals.map(x => x.missing ? null : x[k]);
+        makeLine('chartTrend', [
+            { label: 'All gases (CO₂e, 100 years)', data: col('co2e_100yr'), color: readVar('--accent') },
+            { label: 'CO₂ alone', data: col('co2'), color: readVar('--accent-2') }
+        ], d.totals.map(x => String(x.year)), fmt.bt);
+        const gone = d.totals.filter(x => x.missing).map(x => x.year);
+        setNote('chartTrend', 'Bt is billion tonnes. The vertical axis does not start at zero.' + (gone.length ? ' Not received from Climate TRACE: ' + gone.join(', ') + '.' : ''));
+    } else showEmpty('chartTrend', LOST);
+
+    if (d.full) {
+        const lines = [{ label: String(d.full.year), data: d.full.months, color: readVar('--accent-2') }];
+        if (d.part) lines.push({ label: d.part.year + ' so far', data: d.part.months, color: readVar('--accent-amber') });
+        makeLine('chartMonths', lines, MONTHS, fmt.mt, 'Month');
+        setNote('chartMonths', 'Mt is million tonnes of CO₂e. The vertical axis does not start at zero.');
+        makeBar('chartSectors', d.full.sectors.map(s => s.name), d.full.sectors.map(s => s.co2e), readVar('--accent'), fmt.mt,
+            { horizontal: true, label: 'CO₂e in ' + d.full.year + ' (tonnes)', axis: 'Sector', tick: v => (v / 1e6).toLocaleString('en-US') });
+        setNote('chartSectors', 'Million tonnes of CO₂e in ' + d.full.year + '.');
+    } else { showEmpty('chartMonths', LOST); showEmpty('chartSectors', LOST); }
+
+    if (t) {
+        const g = gasParts(t, d.full);
+        const rows = [['CO₂', g.co2, '--accent-2']];
+        if (has(g.ch4)) rows.push(['Methane', g.ch4, '--accent-amber'], ['Nitrous oxide', g.n2o, '--accent-purple'], ['Fluorinated gases', g.fgas, '--accent-pink']);
+        else rows.push(['All other gases', g.other, '--accent-amber']);
+        makeDoughnut('chartGas', rows.map(r => r[0]), rows.map(r => r[1]), rows.map(r => readVar(r[2])), fmt.mt, 'Gas');
+        setNote('chartGas', 'Million tonnes of CO₂e in ' + t.year + '.' + (has(g.ch4) ? ' One tonne of nitrous oxide is counted as 273 tonnes of CO₂, the 100-year value in the IPCC Sixth Assessment Report. Methane is what remains of the total after the other gases.' : ''));
+    } else showEmpty('chartGas', LOST);
+
+    const w = t && t.world;
+    if (w && w.co2e_100yr > 0) {
+        const rows = [['CO₂', 'co2'], ['Methane', 'ch4'], ['Nitrous oxide', 'n2o'], ['All gases (CO₂e)', 'co2e_100yr']].filter(r => w[r[1]] > 0 && has(t[r[1]]));
+        makeBar('chartGlobal', rows.map(r => r[0]), rows.map(r => t[r[1]] / w[r[1]] * 100), readVar('--accent'), fmt.pct, { label: 'India as a share of the world (%)', axis: 'Gas' });
+        setNote('chartGlobal', 'Shares are for ' + t.year + '.');
+    } else showEmpty('chartGlobal', LOST);
+
+    [['chartPower', d.power, '--accent-red', 'Power plant'], ['chartSteel', d.steel, '--accent-amber', 'Steel plant']].forEach(([id, list, color, axis]) => {
+        if (!list.length) return showEmpty(id, LOST);
+        makeBar(id, list.map(a => a.name), list.map(a => a.co2e), readVar(color), fmt.mt,
+            { horizontal: true, maxBarThickness: 22, label: 'CO₂e in ' + d.latest + ' (tonnes)', axis, tick: v => (v / 1e6).toLocaleString('en-US') });
+        setNote(id, 'Million tonnes of CO₂e in ' + d.latest + '. These are Climate TRACE estimates and may differ from what the operator reports.');
+    });
+
+    renderInsights(d, t);
+
+    const s = yearSoFar(d);
+    document.getElementById('badgeRange').textContent = d.totals[0].year + ' to ' + d.latest;
+    document.getElementById('dataLine').innerHTML = 'Climate TRACE figures retrieved on <strong>' + formatDate(new Date(d.retrieved)) + '</strong>. The latest full year is <strong>' + d.latest + '</strong>' +
+        (s ? ', and monthly figures run to <strong>' + s.last + ' ' + s.year + '</strong>' : '') +
+        '. Totals leave out forestry and land use. CO₂e adds the gases together by their warming effect over 100 years. Climate TRACE revises earlier years when it publishes new figures.';
+}
+
+// ─── Load ───────────────────────────────────────────────────────────────
+async function load() {
+    const show = what => {
+        document.getElementById('loadingState').style.display = what === 'loading' ? 'block' : 'none';
+        document.getElementById('errorMsg').style.display = what === 'error' ? 'block' : 'none';
+        document.getElementById('dashboardContent').style.display = what === 'content' ? 'block' : 'none';
+    };
+    show('loading');
+    oldestFetch = null;
+    const { latest, full, part } = await findYears();
+    const none = err => { console.warn('Climate TRACE plants:', err); return []; };
+    const [totals, power, steel] = await Promise.all([
+        fetchTotals(latest),
+        fetchPlants('electricity-generation', latest).catch(none),
+        fetchPlants('iron-and-steel', latest).catch(none)
+    ]);
+    if (totals.every(t => t.missing) && !full && !power.length && !steel.length) {
+        console.error('Climate TRACE load failed');
+        return show('error');
+    }
+    state.data = { latest, full, part, totals, power, steel, retrieved: oldestFetch || Date.now() };
+    show('content');
+    renderAll(state.data);
+}
+
+// ─── Init ───────────────────────────────────────────────────────────────
+function applyTheme(t, chosen) {
+    state.theme = t;
+    document.documentElement.setAttribute('data-theme', t);
+    if (chosen) {
+        state.themeChosen = true;
+        try { localStorage.setItem('ct.theme', t); } catch (_) {}
+    }
+    if (state.data) renderAll(state.data);
 }
 
 function init() {
     document.getElementById('copyrightYear').textContent = new Date().getFullYear();
-    const badge = document.getElementById('badgeRange');
-    if (badge) badge.textContent = YEARS[0] + '–' + LATEST;
-    state.theme = resolveTheme();
-    document.documentElement.setAttribute('data-theme', state.theme);
-
-    document.getElementById('themeToggle').addEventListener('click', () => applyTheme(state.theme === 'dark' ? 'light' : 'dark'));
+    let stored = null;
+    try { stored = localStorage.getItem('ct.theme'); } catch (_) {}
+    state.themeChosen = stored === 'dark' || stored === 'light';
+    applyTheme(state.themeChosen ? stored : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'), false);
+    document.getElementById('themeToggle').addEventListener('click', () => applyTheme(state.theme === 'dark' ? 'light' : 'dark', true));
     document.getElementById('retryBtn').addEventListener('click', load);
-    document.getElementById('mobileMenuToggle').addEventListener('click', e => { const nav = document.getElementById('navLinks'); const open = nav.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', open ? 'true' : 'false'); });
-
-    document.querySelectorAll('.chart-actions').forEach(grp => {
-        const id = grp.dataset.chart, name = grp.dataset.name;
-        const csv = grp.querySelector('.dl-csv'), png = grp.querySelector('.dl-png');
-        if (csv) csv.addEventListener('click', () => downloadCSV(id, name));
-        if (png) png.addEventListener('click', () => downloadPNG(id, name));
-    });
-
+    wireCards(name => 'india-' + name + (state.data ? '_' + state.data.latest : ''));
+    // Follow the device until the reader picks a theme.
     if (window.matchMedia) {
         window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
-            try { if (!localStorage.getItem('ct.theme')) applyTheme(e.matches ? 'light' : 'dark'); } catch (_) {}
+            if (!state.themeChosen) applyTheme(e.matches ? 'light' : 'dark', false);
         });
     }
-
     load();
 }
 init();
