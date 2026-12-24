@@ -139,13 +139,13 @@ check("runtime fetch targets are allowed", _fetch_targets_allowed)
 
 def _no_hardcoded_latest_year():
     """A pinned year makes the page quietly stale a year after it is written."""
-    if "new Date().getFullYear()" in HTML:
-        return "the latest year is derived from the clock, not pinned"
     pinned = re.findall(r"(?:LATEST|YEAR_MAX|CURRENT_YEAR)\s*=\s*(20\d\d)", HTML)
     assert not pinned, (
         f"a year is hardcoded ({', '.join(pinned)}). The page will show stale data "
         f"from the next release onwards without anything failing."
     )
+    if "new Date().getFullYear()" in HTML:
+        return "the latest year is derived from the clock, not pinned"
 check("no hardcoded 'latest year'", _no_hardcoded_latest_year)
 
 
@@ -172,6 +172,106 @@ def _inline_handlers_are_permitted():
         f"'unsafe-inline', so none of them fire. Move them to addEventListener.")
     return f"{len(found)} used, and script-src still allows 'unsafe-inline'"
 check("inline handlers match what the CSP permits", _inline_handlers_are_permitted)
+
+
+# Claims this page once made that no figure on it supports.
+BANNED = ["driven by", "OECD", "Power dominates", "satellite-verified", "NTPC", "Methane matters", "facility-level"]
+
+SCRIPT = re.findall(r"<script>(.*?)</script>", HTML, re.S)[-1]
+# What a reader can meet: the markup without styles and comments, and the script
+# without its comments.
+READER = re.sub(r"<!--.*?-->|<style>.*?</style>", " ", HTML, flags=re.S)
+READER = re.sub(r"/\*.*?\*/|(?m:^\s*//.*$)|(?<=[;,{ ]) // .*", " ", READER)
+
+
+def _pinned_libraries():
+    """An exact version and a hash, so a changed file on the CDN does not run."""
+    tags = re.findall(r'<script[^>]+src="https://cdn\.jsdelivr\.net/[^>]*>', HTML)
+    assert len(tags) == 2, f"expected the chart and icon libraries from jsDelivr, found {len(tags)}"
+    for t in tags:
+        assert re.search(r"@\d+\.\d+\.\d+/", t), f"no exact version: {t}"
+        assert re.search(r'integrity="sha384-[A-Za-z0-9+/]{64}"', t), f"no integrity hash: {t}"
+        assert 'crossorigin="anonymous"' in t, f"integrity needs crossorigin: {t}"
+    extra = [o for o in meta.get("script-src", set()) if o.startswith("https:")
+             and not re.search(r'<script[^>]+src="' + re.escape(o), HTML)]
+    assert not extra, f"script-src allows origins no script comes from: {extra}"
+    return "2 pinned with integrity"
+check("libraries are pinned and hashed", _pinned_libraries)
+
+
+def _sharing():
+    url = re.search(r'<link rel="canonical" href="(https://[^"]+/)"', HTML)
+    assert url, "no canonical address"
+    for p in ("og:url", "og:title", "og:description", "og:image:alt"):
+        assert re.search(rf'<meta property="{p}" content="[^"]+"', HTML), f"no {p}"
+    assert f'<meta property="og:url" content="{url.group(1)}">' in HTML, "og:url differs from the canonical address"
+    img = re.search(r'<meta property="og:image" content="' + re.escape(url.group(1)) + r'([^"]+)"', HTML)
+    assert img, "og:image is missing or on another address"
+    data = (ROOT / img.group(1)).read_bytes() if (ROOT / img.group(1)).exists() else b""
+    assert data[:8] == b"\x89PNG\r\n\x1a\n", f"{img.group(1)} is not a PNG in this repository"
+    size = tuple(int.from_bytes(data[i:i + 4], "big") for i in (16, 20))
+    assert size == (1200, 630), f"share image is {size}, and the tags say 1200x630"
+    assert len(data) < 300_000, "share image is over 300 KB, which WhatsApp drops"
+    return f"{img.group(1)} {size[0]}x{size[1]}, {len(data) // 1024} KB"
+check("canonical address and share image", _sharing)
+
+
+def _prose():
+    bad = [c for c in "\u2014\u2013" if c in READER]
+    assert not bad, "a dash in text a reader sees; write the sentence without it"
+    for phrase in BANNED:
+        assert phrase.lower() not in READER.lower(), f"wording the figures do not support: {phrase!r}"
+    return f"{len(BANNED)} phrases"
+check("no dashes and no unsupported wording", _prose)
+
+
+def _charts():
+    """Every card has a drawing call, a text alternative and both buttons."""
+    ids = re.findall(r'data-chart="(\w+)"', HTML)
+    wraps = re.findall(r'<div class="chart-wrap[^"]*" data-alt="[^"]{20,}"></div>', HTML)
+    assert ids and len(ids) == len(set(ids)) == len(wraps), f"{len(ids)} charts, {len(wraps)} text alternatives"
+    undrawn = [i for i in ids if f"'{i}'" not in SCRIPT]
+    assert not undrawn, f"nothing draws {undrawn}"
+    assert HTML.count('class="dl-csv" type="button"') == HTML.count('class="dl-png" type="button"') == len(ids), "a download button is missing"
+    for part in ("renderTable(id, d)", "id=\"dataLine\"", "retrieved on"):
+        assert part in HTML, f"missing: {part}"
+    # An undefined tick callback makes a category axis print 0, 1, 2.
+    assert not re.search(r"ticks:\s*\{[^}]*callback:\s*opts", SCRIPT), "set a tick callback only when there is one"
+    return f"{len(ids)} charts"
+check("every chart has a drawing, a table and a text alternative", _charts)
+
+
+def _private_notes_closed():
+    for path in ("/CLAUDE.md", "/claude.md"):
+        rule = re.search(r'\[\[redirects\]\]\s+from = "' + re.escape(path) + r'"\s+to = "[^"]+"\s+status = 404\s+force = true', TOML)
+        assert rule, f"netlify.toml does not answer 404 on {path}, so the maintainer notes are public"
+check("maintainer notes are not served", _private_notes_closed)
+
+
+def _api():
+    assert "https://api.climatetrace.org/v7'" in SCRIPT, "the plants, months and sectors come from v7"
+    # v6 /assets ignores the year asked for: it gave 2024 plants for 2025.
+    assert "/assets" not in SCRIPT, "v6 /assets ignores the year; use v7 /sources"
+    assert "a.year === year" in SCRIPT, "a plant must be for the year on its label"
+    assert SCRIPT.count("sectors=all_no_forest") == 1, "country totals leave out forestry, so the sectors must too"
+    return "v7 for plants, months and sectors"
+check("Climate TRACE requests", _api)
+
+
+def _latest_year_is_complete():
+    """On 1 January the year just ended has about ten months of figures."""
+    assert "d.count === 12" in SCRIPT, "the latest year must have twelve months"
+    assert not re.search(r"LATEST\s*=\s*new Date\(\)", SCRIPT), "the calendar alone cannot say which year is complete"
+    assert "function zero()" not in SCRIPT and "missing: true" in SCRIPT, "a year that did not arrive is missing, never zero"
+check("the latest year is a complete one", _latest_year_is_complete)
+
+
+def _sector_and_gas_names():
+    names = re.search(r"const SECTORS = \{(.*?)\};", SCRIPT, re.S).group(1)
+    assert len(re.findall(r"'[a-z-]+': '", names)) == 9, "Climate TRACE has nine sectors without forestry and land use"
+    assert "'fluorinated-gases'" in SCRIPT, "fluorinated gases must not be counted as methane"
+    assert "Totals leave out forestry and land use" in SCRIPT, "the page must say what the totals leave out"
+check("sectors and gases", _sector_and_gas_names)
 
 
 print()
