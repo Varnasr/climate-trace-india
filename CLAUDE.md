@@ -63,6 +63,8 @@ Edit the originals in the ImpactMojo repository, run
   the bar lists back.
 - `india-outline.js` is DataMeet's state map (CC BY 4.0), simplified. Keep the
   credit on the page.
+- The site icon is ImpactMojo's and comes from the same script. `_site_icon` in
+  `scripts/check.py` fails if a page stops naming it.
 - `_shared_bar` in `scripts/check.py` fails if the slot, a file or the theme key
   goes missing. It was fault-injected.
 
