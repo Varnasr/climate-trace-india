@@ -66,6 +66,17 @@
 <a class="skip-link" href="#main">Skip to the content</a>
 
 <div class="im-bar-slot" data-im-bar data-theme-key="ct.theme"><a href="https://www.impactmojo.in/">ImpactMojo</a></div>
+<div class="sr-row"><div class="sr-in">
+  <a class="sr-brand" href="index.html"><span class="sr-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 4-7 5 9M3 21h18"/></svg></span><span><span class="sr-name">Climate Emissions</span><span class="sr-sub">An ImpactMojo tracker</span></span></a>
+  <nav class="sr-nav" aria-label="Climate Emissions">
+    <a href="index.html" aria-current="page">Overview</a>
+    <a href="#figures">Main figures</a>
+    <a href="#trend">Over time</a>
+    <a href="#gases">Gases</a>
+    <a href="#plants">Largest plants</a>
+    <a href="#findings">Findings</a>
+  </nav>
+</div></div>
 
 <noscript>
 <p class="no-script">The charts on this page need JavaScript. You can turn it on, or read the figures at <a href="https://climatetrace.org/explore?country=IND">climatetrace.org</a>.</p>
@@ -92,10 +103,10 @@
 <div id="dashboardContent" style="display:none">
 <p class="data-line" id="dataLine"></p>
 
-<h2 class="section-title"><span>Main figures<span id="latestYearLabel"></span></span></h2>
+<h2 class="section-title" id="figures"><span>Main figures<span id="latestYearLabel"></span></span></h2>
 <div class="kpi-grid" id="kpiGrid"></div>
 
-<h2 class="section-title">Emissions over time</h2>
+<h2 class="section-title" id="trend">Emissions over time</h2>
 <div class="charts-grid">
     <div class="chart-card span-2">
         <div class="chart-card-head">
@@ -122,7 +133,7 @@
     </div>
 </div>
 
-<h2 class="section-title">Gases and share of the world</h2>
+<h2 class="section-title" id="gases">Gases and share of the world</h2>
 <div class="charts-grid">
     <div class="chart-card">
         <div class="chart-card-head">
@@ -140,7 +151,7 @@
     </div>
 </div>
 
-<h2 class="section-title">Largest plants<small>By CO₂e</small></h2>
+<h2 class="section-title" id="plants">Largest plants<small>By CO₂e</small></h2>
 <div class="charts-grid">
     <div class="chart-card">
         <div class="chart-card-head">
@@ -158,19 +169,36 @@
     </div>
 </div>
 
-<h2 class="section-title">What the figures show</h2>
+<h2 class="section-title" id="findings">What the figures show</h2>
 <div class="insights" id="insightsGrid"></div>
 
 </div><!-- /dashboardContent -->
 </main>
 
-<footer class="im-footer">
-    
-    <span>An ImpactMojo project</span>
-    <span>&copy; <span id="copyrightYear"></span> <a href="https://www.impactmojo.in" target="_blank" rel="noopener">ImpactMojo</a></span>
+<footer class="sr-foot">
+  <div class="sr-cols">
+    <div><span class="sr-name">Climate Emissions</span><p>India's greenhouse gas emissions by year, sector, gas and plant, as estimated by Climate TRACE.</p></div>
+    <nav aria-label="This site"><h2>This site</h2><div class="sr-links">
+      <a href="#figures">Main figures</a>
+      <a href="#trend">Over time</a>
+      <a href="#gases">Gases</a>
+      <a href="#plants">Largest plants</a>
+      <a href="#findings">Findings</a>
+    </div></nav>
+    <nav aria-label="Other ImpactMojo sites"><h2>Other ImpactMojo sites</h2><div class="sr-links is-wide" data-im-family><a href="https://www.impactmojo.in/live-projects.html">All sites</a></div></nav>
+    <nav aria-label="ImpactMojo"><h2>ImpactMojo</h2><div class="sr-links">
+      <a href="https://www.impactmojo.in/">Home</a>
+      <a href="https://www.impactmojo.in/dataverse.html">Dataverse</a>
+      <a href="https://www.impactmojo.in/live-projects.html">All sites</a>
+      <a href="https://www.impactmojo.in/privacy-policy.html">Privacy policy</a>
+      <a href="https://www.impactmojo.in/terms-of-service.html">Terms of service</a>
+    </div></nav>
+  </div>
+  <p class="sr-note">Need help setting out your story, what sets your work apart, the context, the return on investment and the projections? Pinpoint Ventures can help. Write to <a href="mailto:hello@pinpointventures.in?subject=Enquiry%20from%20climatetrace.impactmojo.in">hello@pinpointventures.in</a> or message on <a href="https://wa.me/919871777110?text=Hi%20Pinpoint%20Ventures%2C%20I%20found%20you%20through%20climatetrace.impactmojo.in.%20I%27d%20like%20to%20discuss%20a%20research%20or%20advisory%20engagement." target="_blank" rel="noopener">WhatsApp</a>.</p>
+  <div class="sr-base">
+    <span>&copy; <span id="copyrightYear"></span> <a href="https://www.impactmojo.in">ImpactMojo</a></span>
     <span>Source: <a href="https://climatetrace.org/data" target="_blank" rel="noopener">Climate TRACE</a> (CC BY 4.0), through its <a href="https://api.climatetrace.org/v7" target="_blank" rel="noopener">public API</a></span>
-    <a href="https://www.impactmojo.in/live-projects.html" target="_blank" rel="noopener">More live projects</a>
-    <p class="im-footer-contact">Need help setting out your story, what sets your work apart, the context, the return on investment and the projections? Pinpoint Ventures can help. Write to <a href="mailto:hello@pinpointventures.in?subject=Enquiry%20from%20climatetrace.impactmojo.in">hello@pinpointventures.in</a> or message on <a href="https://wa.me/919871777110?text=Hi%20Pinpoint%20Ventures%2C%20I%20found%20you%20through%20climatetrace.impactmojo.in.%20I%27d%20like%20to%20discuss%20a%20research%20or%20advisory%20engagement." target="_blank" rel="noopener">WhatsApp</a>.</p>
+  </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
